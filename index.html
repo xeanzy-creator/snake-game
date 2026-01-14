@@ -13,15 +13,49 @@ body {
     margin: 0;
     background-color: #222;
     font-family: Arial, sans-serif;
+    flex-direction: column;
 }
 canvas {
     border: 2px solid #fff;
     background-color: #111;
 }
+#controls {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(2, 60px);
+    gap: 10px;
+}
+.control-btn {
+    width: 60px;
+    height: 60px;
+    background-color: #333;
+    color: #fff;
+    font-size: 30px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    touch-action: manipulation;
+}
+.control-btn:active {
+    background-color: #555;
+}
 </style>
 </head>
 <body>
 <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+<!-- Tombol virtual touch -->
+<div id="controls">
+    <div></div>
+    <div class="control-btn" id="up">⬆️</div>
+    <div></div>
+    <div class="control-btn" id="left">⬅️</div>
+    <div class="control-btn" id="down">⬇️</div>
+    <div class="control-btn" id="right">➡️</div>
+</div>
 
 <script>
 const canvas = document.getElementById('gameCanvas');
@@ -37,8 +71,9 @@ let score = 0;
 
 // Load gambar apel HD
 const appleImg = new Image();
-appleImg.src = 'https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg'; // contoh link apple HD
+appleImg.src = 'https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg';
 
+// Game loop
 function gameLoop() {
     update();
     draw();
@@ -81,7 +116,7 @@ function draw() {
     ctx.fillText('XEANZY STORE', canvas.width/2, canvas.height/2 - 20);
     ctx.fillText('REAL GAME', canvas.width/2, canvas.height/2 + 20);
 
-    // Snake HD (bulat)
+    // Snake bulat HD
     ctx.fillStyle = '#0f0';
     snake.forEach(part => {
         ctx.beginPath();
@@ -112,6 +147,7 @@ function placeApple() {
     apple.y = Math.floor(Math.random() * tileCount);
 }
 
+// Keyboard controls
 document.addEventListener('keydown', e => {
     switch(e.key){
         case 'ArrowUp': if(velocity.y===0) velocity={x:0,y:-1}; break;
@@ -121,7 +157,13 @@ document.addEventListener('keydown', e => {
     }
 });
 
+// Touch controls
+document.getElementById('up').addEventListener('touchstart', () => { if(velocity.y===0) velocity={x:0,y:-1}; });
+document.getElementById('down').addEventListener('touchstart', () => { if(velocity.y===0) velocity={x:0,y:1}; });
+document.getElementById('left').addEventListener('touchstart', () => { if(velocity.x===0) velocity={x:-1,y:0}; });
+document.getElementById('right').addEventListener('touchstart', () => { if(velocity.x===0) velocity={x:1,y:0}; });
+
 setInterval(gameLoop, 100);
 </script>
 </body>
-  </html>
+</html>
